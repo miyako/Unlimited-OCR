@@ -1,6 +1,6 @@
 # Greeting
 
-`cs.TemplateCLI.Greeting.new({target : Text})` creates the example feature API.
+`cs.UnlimitedOCR.Greeting.new({target : Text})` creates the example feature API.
 The namespace is configured independently of the repository/component name.
 Within the component, the class is `cs.Greeting`.
 
@@ -31,13 +31,13 @@ Boolean, Null, numeric and Collection payloads are rejected before field access.
 Unexpected system errors are captured narrowly with diagnostic details.
 
 ```4d
-var $tool : cs.TemplateCLI.Greeting
+var $tool : cs.UnlimitedOCR.Greeting
 var $target : Text
 $target:="macOS-universal"
 If (Is Windows)
   $target:="Windows-x64"
 End if
-$tool:=cs.TemplateCLI.Greeting.new($target)
+$tool:=cs.UnlimitedOCR.Greeting.new($target)
 $result:=$tool.greet("4D")
 If ($result.ok)
   ALERT($result.value.message)

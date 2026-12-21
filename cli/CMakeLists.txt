@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum supported macOS")
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+project(unlimitedocr LANGUAGES CXX)
+
+add_executable(unlimitedocr main.cpp)
+target_compile_features(unlimitedocr PRIVATE cxx_std_17)
+set_target_properties(unlimitedocr PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+  target_compile_options(unlimitedocr PRIVATE /utf-8)
+elseif(MINGW)
+  target_link_options(unlimitedocr PRIVATE -municode)
+endif()

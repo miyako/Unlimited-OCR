@@ -179,15 +179,15 @@ scripts/                              initialize/build/compile/package/test
 The **component/project/catalog/package/release ZIP name MUST equal the repository
 basename** for dependency-manager releases. Namespace is independent:
 `settings.4DSettings` is XML with
-`<general component_classStore_name="TemplateCLI"/>`.
-Host code uses `cs.TemplateCLI.Greeting`; internal code uses `cs.Greeting`.
+`<general component_classStore_name="UnlimitedOCR"/>`.
+Host code uses `cs.UnlimitedOCR.Greeting`; internal code uses `cs.Greeting`.
 4D shares classes through the namespace: underscores are internal **by
 convention**, not private access or an exported-class manifest.
 
 Class docs:
-[Greeting](component/4d-component-template/Documentation/Classes/Greeting.md),
-[_CLI](component/4d-component-template/Documentation/Classes/_CLI.md),
-[_Process](component/4d-component-template/Documentation/Classes/_Process.md).
+[Greeting](component/Unlimited-OCR/Documentation/Classes/Greeting.md),
+[_CLI](component/Unlimited-OCR/Documentation/Classes/_CLI.md),
+[_Process](component/Unlimited-OCR/Documentation/Classes/_Process.md).
 The actual compiler generates `Resources/en.lproj/syntaxEN.json`, preventing
 stale completion metadata.
 
@@ -196,14 +196,14 @@ stale completion metadata.
 After installation, use your initialized namespace:
 
 ```4d
-var $tool : cs.TemplateCLI.Greeting
+var $tool : cs.UnlimitedOCR.Greeting
 var $result : Object
 var $target : Text
 $target:="macOS-universal"
 If (Is Windows)
   $target:="Windows-x64"
 End if
-$tool:=cs.TemplateCLI.Greeting.new($target)
+$tool:=cs.UnlimitedOCR.Greeting.new($target)
 $result:=$tool.greet("4D")
 If ($result.ok)
   ALERT($result.value.message)  // Hello, 4D!
@@ -227,8 +227,8 @@ UTF-8, exactly one JSON line, LF on both systems, protocol version 1:
 
 | Invocation | Status / stdout / stderr |
 | --- | --- |
-| `component-cli greet --name "4D"` | 0 / `{"protocol":1,"message":"Hello, 4D!"}` + LF / empty |
-| `component-cli --version` | 0 / `{"protocol":1,"version":"0.1.0"}` + LF / empty |
+| `unlimitedocr greet --name "4D"` | 0 / `{"protocol":1,"message":"Hello, 4D!"}` + LF / empty |
+| `unlimitedocr --version` | 0 / `{"protocol":1,"version":"0.1.0"}` + LF / empty |
 | Invalid/unknown/missing/duplicate args, empty or malformed UTF-8 name | 2 / empty / error JSON below + LF |
 
 ```json

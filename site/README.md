@@ -1,8 +1,10 @@
 # Unlimited-OCR feature site
 
 The product site for Unlimited-OCR, published to GitHub Pages at
-<https://miyako.github.io/Unlimited-OCR/> by the **Site** workflow
-(`.github/workflows/pages.yml`, manual only).
+<https://miyako.github.io/Unlimited-OCR/>. The repository's workflow contract
+allows exactly four Actions workflows, so the site deploys from the `gh-pages`
+branch instead: run `npm run build` in `site/`, then push `site/dist/` to
+`gh-pages` (Pages source is configured as that branch, root).
 
 ## Stack
 

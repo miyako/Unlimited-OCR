@@ -7,6 +7,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
+if(MSVC)
+    # MSVC only exposes <stdatomic.h>/_Atomic in C11 mode; CMAKE_C_STANDARD
+    # does not map to /std:c11 for the upstream C sources.
+    add_compile_options($<$<COMPILE_LANGUAGE:C>:/std:c11>)
+endif()
+
 if(APPLE)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS" FORCE)
     enable_language(OBJC)

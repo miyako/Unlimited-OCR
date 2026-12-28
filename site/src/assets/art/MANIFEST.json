@@ -1,0 +1,25 @@
+{
+  "purpose": "Decorative art only (backgrounds and section illustrations). No product UI, text, brands or output: every product visual on the site comes from the plugin itself.",
+  "generated": "2026-12-28",
+  "service": "OpenRouter Image API",
+  "images": [
+    {
+      "file": "hero.jpg",
+      "used_on": "landing page hero background and og:image (public/og.jpg)",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "2K",
+      "post_processing": "PNG 3136x1344 converted to JPEG, resized to 2400 px wide",
+      "prompt": "Abstract wide background art: softly glowing translucent document pages floating in dark teal-navy space, faint luminous text-like line patterns drifting across them like scanned content being recognized, gentle teal and sea-green gradient light with a hint of indigo, subtle fine grain, lots of calm empty space on the left half, elegant and minimal, serene technological mood. No text, no letters, no numbers, no logos, no user interface, no readable words."
+    },
+    {
+      "file": "models.jpg",
+      "used_on": "models and formats page illustration",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "post_processing": "PNG 1184x880 converted to JPEG",
+      "prompt": "Abstract illustration of stacked translucent glass slabs like document pages, each slab carrying soft glowing horizontal line patterns suggesting scanned text, arranged in a neat pile with one page lifted and glowing teal, on a deep dark navy background, minimal, elegant, generous negative space. No text, no letters, no numbers, no logos, no user interface."
+    }
+  ]
+}

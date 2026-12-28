@@ -43,6 +43,18 @@ if(TARGET uocr_metal)
 endif()
 set_target_properties(uocr_api PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
+if(MSVC)
+    # The pinned upstream C sources use C11 features MSVC lacks
+    # (_Thread_local, max_align_t, _Static_assert); shim them for the
+    # upstream C targets only.
+    set(UOCR_MSC_COMPAT "${CMAKE_CURRENT_SOURCE_DIR}/../engine/compat/uocr_msvc.h")
+    foreach(_uocr_c_target uocr_core uocr_api)
+        if(TARGET ${_uocr_c_target})
+            target_compile_options(${_uocr_c_target} PRIVATE "/FI${UOCR_MSC_COMPAT}")
+        endif()
+    endforeach()
+endif()
+
 # Rust tokenizer staticlib (HF tokenizers C ABI).
 find_program(UOCR_CARGO cargo)
 if(NOT UOCR_CARGO)

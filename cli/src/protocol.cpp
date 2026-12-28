@@ -64,7 +64,6 @@ std::string exit_code_name(int code) {
     }
 }
 
-std::string cli_version() { return "0.1.0"; }
 std::string protocol_version() { return "1"; }
 
 int exit_code_for(const unlimitedocr::ErrorCode code) {

@@ -35,6 +35,8 @@ namespace {
 
 using uocrcli::ExitCode;
 
+const char* component_version = "0.1.0";
+
 constexpr const char* kUsage = R"(unlimitedocr — Unlimited-OCR document parsing CLI
 
 Usage:
@@ -565,6 +567,10 @@ int run(int argc, char* argv[]) {
 }
 
 } // namespace
+
+namespace uocrcli {
+std::string cli_version() { return component_version; }
+} // namespace uocrcli
 
 #ifdef _WIN32
 int wmain(int argc, wchar_t* argv[]) {

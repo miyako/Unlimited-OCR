@@ -51,5 +51,17 @@ the values reported by `actions/configure-pages`.
 
 ## Publishing
 
-One-time: **Settings → Pages → Source: GitHub Actions**. Then run the **Site**
-workflow manually from the Actions tab.
+The repository's workflow contract (`scripts/workflow_contract.py`) pins exactly
+four workflows — `ci.yml`, `bump-version.yml`, `build.yml` and the
+`windows-signing.yml` canary — so there is no in-repo Pages workflow. Deploy
+manually instead:
+
+```sh
+cd site && npm ci && npm run build
+# then either:
+#   - Settings -> Pages -> Source: "Deploy from a branch" on a gh-pages branch, or
+#   - upload site/dist with `gh-pages`/`actions/deploy-pages` from your own fork/CI.
+```
+
+`SITE_BASE` defaults to `/Unlimited-OCR`; override `SITE_ORIGIN`/`SITE_BASE` when
+serving from another host.

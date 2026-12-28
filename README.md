@@ -108,12 +108,36 @@ python3 scripts/package_component.py          # dist/Unlimited-OCR.zip
 
 ## Release
 
-Component versions are prefix-free SemVer matching `template.json.version`
-(`0.1.0`, no `v` prefix). The `Build` workflow (manual dispatch on `main`)
-builds all three native CLIs, signs them (Apple notarization / Windows
-signing when secrets are configured), compiles the component with tool4d,
-packages `Unlimited-OCR.zip`, signs/notarizes it and publishes the release.
-See `AGENTS.md` for the full acceptance playbook and signing-secret setup.
+Component versions are **prefix-free** SemVer matching `template.json.version`
+(`0.1.0`, no `v` prefix — `v0.1.0` is rejected). The `Build` workflow (manual
+dispatch on `main`) builds all three native CLIs, signs them (Apple
+notarization / Windows Authenticode, gated by `release-policy.json`), compiles
+the component with tool4d, packages `Unlimited-OCR.zip`, signs/notarizes it and
+publishes the release. See `AGENTS.md` for the full acceptance playbook and
+signing-secret setup.
+
+For host projects, `dependencies.json` pins the component without a `v` prefix:
+
+```json
+{"Unlimited-OCR": {"github": "miyako/Unlimited-OCR", "tag": "0.1.0"}}
+```
+
+Follow 4D dependencies keep their own numbering: LTS versions look like
+`20.2.3` and R-release tags like `20R3.2` — see the official
+[Follow 4D version guide](https://blog.4d.com/follow-4d-version-a-smarter-way-to-manage-your-dependencies/).
+Component tags stay prefix-free alongside them.
+
+Signing secrets are user-owned: see
+[AGENTS.md](AGENTS.md#user-owned-credential-setup-and-reuse) and run the bundled
+`python3 scripts/set-release-secrets.sh OWNER/REPO` helper in your own terminal.
+
+The checked-in workflows are validated against the enforced
+`workflow-contract.json` profile before every release action:
+
+```sh
+python3 -m pip install -r tooling/requirements-workflow.txt
+python3 scripts/workflow_contract.py --root .
+```
 
 ## License
 

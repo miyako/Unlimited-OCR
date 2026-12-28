@@ -97,6 +97,19 @@ elseif(APPLE)
         WORKING_DIRECTORY "${UOCR_TOKENIZER_DIR}"
         COMMENT "Building uocr_tokenizer staticlib (${_tok_triple})"
         VERBATIM)
+elseif(WIN32 AND MSVC)
+    # windows-msvc is the host triple on the windows-2022 runner: no explicit
+    # --target is needed and the staticlib's /DEFAULTLIB records resolve Rust
+    # std imports through the MSVC linker.
+    set(UOCR_TOKENIZER_LIB "${UOCR_TOKENIZER_TARGET}/release/uocr_tokenizer.lib")
+    add_custom_command(
+        OUTPUT "${UOCR_TOKENIZER_LIB}"
+        COMMAND "${UOCR_CARGO}" build --release --locked
+            --manifest-path "${UOCR_TOKENIZER_DIR}/Cargo.toml"
+            --target-dir "${UOCR_TOKENIZER_TARGET}"
+        WORKING_DIRECTORY "${UOCR_TOKENIZER_DIR}"
+        COMMENT "Building uocr_tokenizer staticlib (windows-msvc)"
+        VERBATIM)
 elseif(WIN32)
     set(UOCR_TOKENIZER_LIB "${UOCR_TOKENIZER_TARGET}/x86_64-pc-windows-gnu/release/libuocr_tokenizer.a")
     add_custom_command(
@@ -126,9 +139,10 @@ add_library(uocr_tokenizer STATIC IMPORTED)
 set_target_properties(uocr_tokenizer PROPERTIES
     IMPORTED_LOCATION "${UOCR_TOKENIZER_LIB}"
     INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/../engine/include")
-if(WIN32)
+if(WIN32 AND NOT MSVC)
     # Rust std (windows-gnu) references ntdll and WaitOnAddress-family symbols;
     # binding them to the tokenizer archive keeps them after it at link time.
+    # The msvc target records the same imports as /DEFAULTLIB entries instead.
     set_target_properties(uocr_tokenizer PROPERTIES
         INTERFACE_LINK_LIBRARIES "ntdll;synchronization")
 endif()

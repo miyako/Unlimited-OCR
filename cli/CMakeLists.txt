@@ -203,8 +203,6 @@ target_link_libraries(unlimitedocr_cli PRIVATE uocr_engine)
 
 if(MSVC)
     target_compile_options(unlimitedocr_cli PRIVATE /utf-8)
-    set_target_properties(unlimitedocr_cli PROPERTIES
-        MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 elseif(MINGW)
     target_link_options(unlimitedocr_cli PRIVATE -municode)
 endif()

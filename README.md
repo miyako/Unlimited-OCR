@@ -43,6 +43,16 @@ unlimitedocr parse-pages --request PATH --model PATH --tokenizer PATH [options]
 unlimitedocr batch --input PATH --output PATH --model PATH --tokenizer PATH [options]
 ```
 
+All commands speak protocol version 1: exactly one JSON object per stream,
+UTF-8, LF on both systems:
+
+| Invocation | Status / stdout / stderr |
+| --- | --- |
+| `unlimitedocr --version` | 0 / `{"protocol":1,"version":"0.1.0"}` + LF / empty |
+| `unlimitedocr --help` | 0 / usage text / empty |
+| `unlimitedocr parse` (missing `--request`/`--image`) | 1 / empty / `{"protocol":1,"error":{"code":"invalid_arguments",...}}` + LF |
+| Unknown command or invalid option value | 1 / empty / `{"protocol":1,"error":{"code":"invalid_arguments",...}}` + LF |
+
 `parse` handles a single image or a JSONL request on stdin/file;
 `parse-pages`/`batch` drive ordered multi-page documents; `inspect` reports
 model compatibility metadata without loading weights. All processing commands

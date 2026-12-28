@@ -160,10 +160,11 @@ add_library(uocr_tokenizer STATIC IMPORTED)
 set_target_properties(uocr_tokenizer PROPERTIES
     IMPORTED_LOCATION "${UOCR_TOKENIZER_LIB}"
     INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/../engine/include")
-if(WIN32 AND NOT MSVC)
-    # Rust std (windows-gnu) references ntdll and WaitOnAddress-family symbols;
-    # binding them to the tokenizer archive keeps them after it at link time.
-    # The msvc target records the same imports as /DEFAULTLIB entries instead.
+if(WIN32)
+    # Rust std references WaitOnAddress/WakeByAddress* (Synchronization.lib)
+    # and Nt*/RtlNtStatusToDosError (ntdll.lib); binding them to the
+    # tokenizer archive keeps them after it at link time on every Windows
+    # toolchain.
     set_target_properties(uocr_tokenizer PROPERTIES
         INTERFACE_LINK_LIBRARIES "ntdll;synchronization")
 endif()

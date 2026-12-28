@@ -193,7 +193,8 @@ def canary_workflow(document):
     build_steps = build.get("steps") or []
     require(len(build_steps) == 4
             and build_steps[0].get("uses") == CANARY_ACTIONS["checkout"]
-            and build_steps[0].get("with") == {"persist-credentials": False}
+            and build_steps[0].get("with") == {"persist-credentials": False,
+                                               "submodules": "recursive"}
             and build_steps[1].get("uses") == CANARY_ACTIONS["python"]
             and build_steps[2].get("env") == {"GITHUB_REPOSITORY": "${{ github.repository }}"}
             and build_steps[3].get("id") == "unsigned"

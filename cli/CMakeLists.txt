@@ -8,9 +8,10 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
 if(MSVC)
-    # MSVC only exposes <stdatomic.h>/_Atomic in C11 mode; CMAKE_C_STANDARD
-    # does not map to /std:c11 for the upstream C sources.
-    add_compile_options($<$<COMPILE_LANGUAGE:C>:/std:c11>)
+    # MSVC only exposes <stdatomic.h>/_Atomic in C11 mode with the
+    # experimental atomics flag; CMAKE_C_STANDARD does not map to /std:c11
+    # for the upstream C sources.
+    add_compile_options($<$<COMPILE_LANGUAGE:C>:/std:c11 /experimental:c11atomics>)
 endif()
 
 if(APPLE)

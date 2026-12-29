@@ -3,6 +3,11 @@ title: The unlimitedocr CLI
 description: "The standalone unlimitedocr executable: parse single images, ordered documents and batches, inspect model manifests, and consume a versioned JSONL event stream."
 ---
 
+import { Image } from 'astro:assets';
+import art from '../../../assets/art/cli.jpg';
+
+<Image src={art} alt="Abstract art: a document page dissolving into a flowing stream of glowing scanned line patterns." loading="lazy" />
+
 `unlimitedocr` is a single self-contained executable per platform — the C++
 engine layer, the Rust tokenizer and the upstream native engine (Metal backend on
 macOS) are all compiled in. It needs no runtime, no server and no API key.

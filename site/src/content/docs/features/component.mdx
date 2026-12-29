@@ -3,6 +3,11 @@ title: The 4D component
 description: "cs.UnlimitedOCR.OCR — the Unlimited-OCR component for 4D: recognize images, inspect models and read the CLI version, all through the bundled unlimitedocr binary."
 ---
 
+import { Image } from 'astro:assets';
+import art from '../../../assets/art/component.jpg';
+
+<Image src={art} alt="Abstract art: translucent panels assembling into a structured block, one glowing teal." loading="lazy" />
+
 The `Unlimited-OCR` component wraps the `unlimitedocr` CLI as a 4D class. The
 component package (`Unlimited-OCR.zip`) ships the CLI under
 `Resources/bin/macOS/` (universal) and `Resources/bin/Windows/`, so a 4D

@@ -54,6 +54,8 @@ class WindowsSigningTests(unittest.TestCase):
         self.revision = "a" * 40
         self.env = patch.dict(os.environ, {
             "RELEASE_SHA": self.revision,
+            "DISPATCH_SHA": self.revision,
+            "GITHUB_SHA": self.revision,
             "WINDOWS_SIGNING": "true",
             "GITHUB_REPOSITORY": "owner/example-component",
             "GITHUB_REPOSITORY_ID": "123456",

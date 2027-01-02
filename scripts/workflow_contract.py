@@ -307,6 +307,8 @@ def validate(root=ROOT):
     require(mode.get("type") == "choice" and mode.get("required") is False
             and mode.get("options") == ["patch", "minor", "major"] and mode.get("default") == "patch",
             "Build requires patch/minor/major with default patch")
+    require(build.get("env") == {"DISPATCH_SHA": "${{ github.sha }}"},
+            "Build must preserve the original dispatch SHA separately from the prepared release SHA")
     require(build.get("concurrency") == {"group": "publish", "cancel-in-progress": False},
             "Build must not cancel an active publication")
     expected_jobs = {
@@ -385,8 +387,8 @@ def validate(root=ROOT):
         "windows_signing": "${{ steps.signing_policy.outputs.windows_signing }}"},
         "preflight outputs must identify the dispatch SHA/source version/policy")
     source = command(version, "release_source.py --repository")[1]
-    require(source.get("id") == "source" and source.get("env") == {"GH_TOKEN": "${{ github.token }}", "GITHUB_SHA": "${{ needs.bump.outputs.source_sha }}"},
-            "preflight must check authenticated remote availability")
+    require(source.get("id") == "source" and source.get("env") == {"GH_TOKEN": "${{ github.token }}", "RELEASE_SHA": "${{ needs.bump.outputs.source_sha }}"},
+            "preflight must check authenticated remote availability of the prepared SHA")
     bump_job = build["jobs"]["bump"]
     bump_guard = bump_job["steps"][0]
     bump_guard_commands = [tokens for line in bump_guard.get("run", "").splitlines()

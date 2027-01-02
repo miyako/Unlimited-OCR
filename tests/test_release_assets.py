@@ -58,7 +58,8 @@ class ReleaseAssetsTests(unittest.TestCase):
         self.evidence.write_text(json.dumps(self.report))
 
     def verify(self, signed=False):
-        with patch.object(release_assets, "commit", return_value=self.revision):
+        with patch.object(release_assets, "commit", return_value=self.revision), patch.dict(
+                "os.environ", {"DISPATCH_SHA": self.revision, "GITHUB_SHA": self.revision}):
             return release_assets.verify_assets(
                 self.root, "owner/example-component", "0.1.0", self.revision, signed)
 
@@ -268,7 +269,7 @@ class ReleaseAssetsTests(unittest.TestCase):
             self.assertEqual(len(self.verify()), 2)
         signing["signed_artifact_metadata"]["digest"] = "0" * 64
         self.save()
-        with self.assertRaisesRegex(ValueError, "artifact metadata"):
+        with patch.dict("os.environ", {}, clear=True), self.assertRaisesRegex(ValueError, "artifact metadata"):
             self.verify()
         signing["signed_artifact_metadata"]["digest"] = "2" * 64
         # Parallel signings in one dispatch are told apart by one lowercase slug

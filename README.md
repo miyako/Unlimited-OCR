@@ -55,7 +55,7 @@ UTF-8, LF on both systems:
 
 | Invocation | Status / stdout / stderr |
 | --- | --- |
-| `unlimitedocr --version` | 0 / `{"protocol":1,"version":"21.0.1"}` + LF / empty |
+| `unlimitedocr --version` | 0 / `{"protocol":1,"version":"21.0.2"}` + LF / empty |
 | `unlimitedocr --help` | 0 / usage text / empty |
 | `unlimitedocr parse` (missing `--request`/`--image`) | 1 / empty / `{"protocol":1,"error":{"code":"invalid_arguments",...}}` + LF |
 | Unknown command or invalid option value | 1 / empty / `{"protocol":1,"error":{"code":"invalid_arguments",...}}` + LF |

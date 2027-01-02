@@ -136,7 +136,7 @@ signing-secret setup.
 For host projects, `dependencies.json` pins the component without a `v` prefix:
 
 ```json
-{"Unlimited-OCR": {"github": "miyako/Unlimited-OCR", "tag": "21.0.2"}}
+{"Unlimited-OCR": {"github": "miyako/Unlimited-OCR", "tag": "21.0.3"}}
 ```
 
 Follow 4D dependencies keep their own numbering: LTS versions look like
